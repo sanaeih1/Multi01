@@ -1,0 +1,994 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="اپلیکیشن چندحسی برای سالمندان">
+    <title>اپلیکیشن چندحسی برای سالمندان</title>
+    <style>
+        /* استایل کلی */
+        @font-face {
+            font-family: 'Vazir';
+            src: url('https://cdn.fontcdn.ir/Fonts/Vazir/Vazir.woff') format('woff');
+            font-weight: normal;
+        }
+        @font-face {
+            font-family: 'Vazir';
+            src: url('https://cdn.fontcdn.ir/Fonts/Vazir/Vazir-Bold.woff') format('woff');
+            font-weight: bold;
+        }
+        @font-face {
+            font-family: 'Shabnam';
+            src: url('https://cdn.fontcdn.ir/Fonts/Shabnam/Shabnam.woff') format('woff');
+            font-weight: normal;
+        }
+        body {
+            font-family: 'Vazir', 'Shabnam', Arial, sans-serif;
+            background-color: #F5F5F5;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            font-size: 22px;
+            line-height: 1.6;
+            direction: rtl;
+            transition: all 0.3s ease;
+        }
+
+        /* هدر */
+        header {
+            background: linear-gradient(90deg, #0288D1, #7B1FA2);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        header h1 {
+            font-size: 32px;
+            margin: 0;
+            font-weight: bold;
+        }
+
+        /* منوی ناوبری اصلی */
+        nav.main-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+            gap: 15px;
+            background-color: #fff;
+            transition: opacity 0.5s ease;
+        }
+        nav.main-nav a {
+            background-color: #0288D1;
+            border: 2px solid #01579B;
+            border-radius: 12px;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            width: 220px;
+            text-align: center;
+            transition: background-color 0.3s;
+        }
+        nav.main-nav a:hover {
+            background-color: #0277BD;
+        }
+        nav.main-nav a.active {
+            background-color: #01579B;
+        }
+
+        /* زیرتب‌ها (سطح دوم) */
+        nav.sub-nav {
+            display: flex;
+            gap: 10px;
+            padding: 10px;
+            background-color: #E0F7FA;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        nav.sub-nav a {
+            background-color: #4FC3F7;
+            border: 1px solid #0288D1;
+            border-radius: 8px;
+            padding: 10px 15px;
+            text-decoration: none;
+            color: white;
+            font-size: 20px;
+            transition: background-color 0.3s;
+        }
+        nav.sub-nav a:hover {
+            background-color: #29B6F6;
+        }
+        nav.sub-nav a.active {
+            background-color: #0288D1;
+        }
+
+        /* زیرتب‌های سطح سوم */
+        nav.sub-sub-nav {
+            display: flex;
+            gap: 8px;
+            padding: 8px;
+            background-color: #B3E5FC;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        nav.sub-sub-nav a {
+            background-color: #81D4FA;
+            border: 1px solid #0288D1;
+            border-radius: 6px;
+            padding: 8px 12px;
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+            transition: background-color 0.3s;
+        }
+        nav.sub-sub-nav a:hover {
+            background-color: #4FC3F7;
+        }
+        nav.sub-sub-nav a.active {
+            background-color: #0288D1;
+        }
+
+        /* محتوای اصلی */
+        .content {
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .content.active {
+            opacity: 1;
+        }
+        .section {
+            display: none;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .section.active {
+            display: block;
+        }
+        .section h2 {
+            margin-top: 0;
+            font-size: 28px;
+        }
+        .sub-section {
+            display: none;
+            padding: 15px;
+            background-color: #F5F5F5;
+            border-radius: 8px;
+        }
+        .sub-section.active {
+            display: block;
+        }
+        .sub-sub-section {
+            display: none;
+            padding: 10px;
+            background-color: #E0F7FA;
+            border-radius: 6px;
+        }
+        .sub-sub-section.active {
+            display: block;
+        }
+
+        /* تنظیمات دارویی */
+        .medication-settings {
+            background-color: #F5F5F5;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        input[type="text"], input[type="number"], select {
+            font-size: 22px;
+            padding: 12px;
+            border-radius: 5px;
+            margin: 10px 0;
+            border: 1px solid #0288D1;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #0288D1;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 5px;
+            font-size: 20px;
+            cursor: pointer;
+            margin: 10px 5px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #0277BD;
+        }
+        button.delete-btn {
+            background-color: #f44336;
+        }
+        button.delete-btn:hover {
+            background-color: #d32f2f;
+        }
+
+        /* بازی تطبیق کارت‌ها */
+        #memory-game {
+            display: grid;
+            grid-template-columns: repeat(3, 120px);
+            gap: 10px;
+        }
+        .card {
+            width: 120px;
+            height: 120px;
+            background-color: #0288D1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            cursor: pointer;
+            border-radius: 10px;
+            user-select: none;
+        }
+        .card.flipped, .card.matched {
+            background-color: #E0F7FA;
+        }
+
+        /* رنگ‌های خالص برای تب‌ها */
+        #home { background-color: #FFFFFF; } /* سفید */
+        #tutorial { background-color: #87CEEB; } /* آبی آسمانی */
+        #memory { background-color: #FF6347; } /* قرمز گوجه‌ای */
+        #sensory { background-color: #FFD700; } /* زرد طلایی */
+        #health { background-color: #32CD32; } /* سبز لیمویی */
+        #medication { background-color: #FF69B4; } /* صورتی */
+        #settings { background-color: #1E90FF; } /* آبی داج */
+        #about { background-color: #FFA500; } /* نارنجی */
+
+        /* لینک‌های آپارات */
+        .aparat-link {
+            display: block;
+            margin: 10px 0;
+            font-size: 20px;
+            color: #0288D1;
+            text-decoration: none;
+        }
+        .aparat-link:hover {
+            text-decoration: underline;
+        }
+        .aparat-video {
+            margin: 10px 0;
+            border: none;
+            width: 100%;
+            max-width: 600px;
+            height: 400px;
+        }
+
+        /* دکمه بازگشت */
+        .back-btn {
+            display: block;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        /* پیام خطا */
+        .error {
+            color: red;
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        /* تنظیم نور */
+        .brightness-control {
+            margin: 10px 0;
+        }
+        .brightness-control input {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* ریسپانسیو */
+        @media (max-width: 600px) {
+            nav.main-nav a {
+                width: 100%;
+            }
+            nav.sub-nav, nav.sub-sub-nav {
+                flex-direction: column;
+            }
+            header h1 {
+                font-size: 28px;
+            }
+            .content {
+                padding: 10px;
+            }
+            #memory-game {
+                grid-template-columns: repeat(2, 100px);
+            }
+            .card {
+                width: 100px;
+                height: 100px;
+                font-size: 30px;
+            }
+            .aparat-video {
+                height: 200px;
+            }
+        }
+
+        /* حالت شب */
+        .night-mode {
+            background-color: #333;
+            color: #fff;
+        }
+        .night-mode .section, .night-mode .sub-section, .night-mode .sub-sub-section {
+            background-color: #444;
+        }
+        .night-mode .main-nav, .night-mode .sub-nav, .night-mode .sub-sub-nav {
+            background-color: #555;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>اپلیکیشن چندحسی برای سالمندان</h1>
+    </header>
+
+    <nav id="main-nav" class="main-nav">
+        <a href="#home" class="active">صفحه اصلی</a>
+        <a href="#tutorial">آموزش اپلیکیشن</a>
+        <a href="#memory">تمرین‌های حافظه</a>
+        <a href="#sensory">فعالیت‌های حسی</a>
+        <a href="#health">راهنمای سلامت</a>
+        <a href="#medication">تنظیمات دارویی</a>
+        <a href="#settings">تنظیمات</a>
+        <a href="#about">درباره ما</a>
+    </nav>
+
+    <div class="content">
+        <!-- صفحه اصلی -->
+        <div id="home" class="section active">
+            <h2>صفحه اصلی</h2>
+        </div>
+
+        <!-- آموزش اپلیکیشن -->
+        <div id="tutorial" class="section">
+            <a href="#home" class="back-btn"><button>بازگشت به صفحه اصلی</button></a>
+            <h2>آموزش اپلیکیشن</h2>
+            <ul>
+                <li>این اپلیکیشن برای بهبود سلامت و کیفیت زندگی سالمندان طراحی شده است.</li>
+                <li>ویژگی‌ها:
+                    <ul>
+                        <li>رابط کاربری ساده و مناسب برای سالمندان</li>
+                        <li>پشتیبانی از پروتکل‌های علمی (CST، Sensory Stimulation، Physical Activity Guidelines)</li>
+                        <li>امکان افزودن ویدئوها و بازی‌های جدید</li>
+                    </ul>
+                </li>
+            </ul>
+            <iframe class="aparat-video" src="https://www.aparat.com/video/video/embed/videohash/sample-tutorial/vt/frame" allowfullscreen></iframe>
+            <a class="aparat-link" href="https://www.aparat.com/v/sample-tutorial" target="_blank" download>دانلود ویدئوی آموزشی اپلیکیشن</a>
+        </div>
+
+        <!-- تمرین‌های حافظه -->
+        <div id="memory" class="section">
+            <a href="#home" class="back-btn"><button>بازگشت به صفحه اصلی</button></a>
+            <h2>تمرین‌های حافظه</h2>
+            <nav class="sub-nav">
+                <a href="#memory-cards" class="active">تطبیق کارت‌ها</a>
+                <a href="#memory-puzzle">پازل کلمات</a>
+            </nav>
+            <div id="memory-cards" class="sub-section active">
+                <h3>تطبیق کارت‌ها</h3>
+                <nav class="sub-sub-nav">
+                    <a href="#memory-cards-game" class="active">بازی</a>
+                    <a href="#memory-cards-video">ویدئو</a>
+                </nav>
+                <div id="memory-cards-game" class="sub-sub-section active">
+                    <h4>بازی تطبیق کارت‌ها</h4>
+                    <div id="memory-game">
+                        <div class="card" data-id="1">🍎</div>
+                        <div class="card" data-id="1">🍎</div>
+                        <div class="card" data-id="2">🍊</div>
+                        <div class="card" data-id="2">🍊</div>
+                        <div class="card" data-id="3">🍇</div>
+                        <div class="card" data-id="3">🍇</div>
+                    </div>
+                    <p>امتیاز: <span id="score">0</span></p>
+                    <button onclick="resetGame()">شروع مجدد</button>
+                </div>
+                <div id="memory-cards-video" class="sub-sub-section">
+                    <h4>ویدئوی آموزشی</h4>
+                    <iframe class="aparat-video" src="https://www.aparat.com/video/video/embed/videohash/sample-memory-cards/vt/frame" allowfullscreen></iframe>
+                    <a class="aparat-link" href="https://www.aparat.com/v/sample-memory-cards" target="_blank" download>دانلود ویدئوی آموزشی تطبیق کارت‌ها</a>
+                </div>
+            </div>
+            <div id="memory-puzzle" class="sub-section">
+                <h3>پازل کلمات</h3>
+                <nav class="sub-sub-nav">
+                    <a href="#memory-puzzle-game" class="active">بازی</a>
+                    <a href="#memory-puzzle-video">ویدئو</a>
+                </nav>
+                <div id="memory-puzzle-game" class="sub-sub-section active">
+                    <h4>بازی پازل کلمات</h4>
+                    <p>سوال: نام میوه‌ای که با حرف "س" شروع می‌شود؟</p>
+                    <input type="text" id="puzzle-input" placeholder="کلمه را وارد کنید">
+                    <button onclick="checkPuzzle()">بررسی</button>
+                    <p>پاسخ: <span id="puzzle-result"></span></p>
+                </div>
+                <div id="memory-puzzle-video" class="sub-sub-section">
+                    <h4>ویدئوی آموزشی</h4>
+                    <iframe class="aparat-video" src="https://www.aparat.com/video/video/embed/videohash/sample-memory-puzzle/vt/frame" allowfullscreen></iframe>
+                    <a class="aparat-link" href="https://www.aparat.com/v/sample-memory-puzzle" target="_blank" download>دانلود ویدئوی آموزشی پازل کلمات</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- فعالیت‌های حسی -->
+        <div id="sensory" class="section">
+            <a href="#home" class="back-btn"><button>بازگشت به صفحه اصلی</button></a>
+            <h2>فعالیت‌های حسی</h2>
+            <nav class="sub-nav">
+                <a href="#sensory-visual" class="active">تمرین بصری</a>
+                <a href="#sensory-auditory">تمرین شنیداری</a>
+            </nav>
+            <div id="sensory-visual" class="sub-section active">
+                <h3>تمرین بصری</h3>
+                <nav class="sub-sub-nav">
+                    <a href="#sensory-visual-activity" class="active">فعالیت</a>
+                    <a href="#sensory-visual-video">ویدئو</a>
+                </nav>
+                <div id="sensory-visual-activity" class="sub-sub-section active">
+                    <h4>نمایش رنگ‌های آرام‌بخش</h4>
+                    <div id="color-display" style="width:100%;height:200px;background-color:#87CEEB;"></div>
+                    <button onclick="changeColor()">تغییر رنگ</button>
+                </div>
+                <div id="sensory-visual-video" class="sub-sub-section">
+                    <h4>ویدئوی آموزشی</h4>
+                    <iframe class="aparat-video" src="https://www.aparat.com/video/video/embed/videohash/sample-sensory-visual/vt/frame" allowfullscreen></iframe>
+                    <a class="aparat-link" href="https://www.aparat.com/v/sample-sensory-visual" target="_blank" download>دانلود ویدئوی آموزشی تمرین بصری</a>
+                </div>
+            </div>
+            <div id="sensory-auditory" class="sub-section">
+                <h3>تمرین شنیداری</h3>
+                <nav class="sub-sub-nav">
+                    <a href="#sensory-auditory-activity" class="active">فعالیت</a>
+                    <a href="#sensory-auditory-video">ویدئو</a>
+                </nav>
+                <div id="sensory-auditory-activity" class="sub-sub-section active">
+                    <h4>موسیقی طبیعت</h4>
+                    <audio controls id="nature-audio">
+                        <source src="assets/nature-sound.mp3" type="audio/mp3">
+                        مرورگر شما از پخش صدا پشتیبانی نمی‌کند.
+                    </audio>
+                </div>
+                <div id="sensory-auditory-video" class="sub-sub-section">
+                    <h4>ویدئوی آموزشی</h4>
+                    <iframe class="aparat-video" src="https://www.aparat.com/video/video/embed/videohash/sample-sensory-auditory/vt/frame" allowfullscreen></iframe>
+                    <a class="aparat-link" href="https://www.aparat.com/v/sample-sensory-auditory" target="_blank" download>دانلود ویدئوی آموزشی تمرین شنیداری</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- راهنمای سلامت -->
+        <div id="health" class="section">
+            <a href="#home" class="back-btn"><button>بازگشت به صفحه اصلی</button></a>
+            <h2>راهنمای سلامت</h2>
+            <nav class="sub-nav">
+                <a href="#health-exercise" class="active">تمرینات بدنی</a>
+                <a href="#health-nutrition">تغذیه</a>
+            </nav>
+            <div id="health-exercise" class="sub-section active">
+                <h3>تمرینات بدنی</h3>
+                <nav class="sub-sub-nav">
+                    <a href="#health-exercise-activity" class="active">فعالیت</a>
+                    <a href="#health-exercise-video">ویدئو</a>
+                </nav>
+                <div id="health-exercise-activity" class="sub-sub-section active">
+                    <h4>تمرینات سبک</h4>
+                    <ul>
+                        <li>تمرین کششی: 5 دقیقه کشش دست‌ها و پاها</li>
+                        <li>پیاده‌روی سبک: 10 دقیقه در روز</li>
+                        <li>تمرین تعادل: ایستادن روی یک پا به مدت 30 ثانیه</li>
+                    </ul>
+                </div>
+                <div id="health-exercise-video" class="sub-sub-section">
+                    <h4>ویدئوی آموزشی</h4>
+                    <iframe class="aparat-video" src="https://www.aparat.com/video/video/embed/videohash/sample-health-exercise/vt/frame" allowfullscreen></iframe>
+                    <a class="aparat-link" href="https://www.aparat.com/v/sample-health-exercise" target="_blank" download>دانلود ویدئوی آموزشی تمرینات بدنی</a>
+                </div>
+            </div>
+            <div id="health-nutrition" class="sub-section">
+                <h3>تغذیه</h3>
+                <nav class="sub-sub-nav">
+                    <a href="#health-nutrition-tips" class="active">توصیه‌ها</a>
+                    <a href="#health-nutrition-video">ویدئو</a>
+                </nav>
+                <div id="health-nutrition-tips" class="sub-sub-section active">
+                    <h4>توصیه‌های تغذیه‌ای</h4>
+                    <ul>
+                        <li>مصرف روزانه 5 وعده میوه و سبزیجات</li>
+                        <li>کاهش مصرف نمک و شکر</li>
+                        <li>نوشیدن حداقل 8 لیوان آب در روز</li>
+                    </ul>
+                </div>
+                <div id="health-nutrition-video" class="sub-sub-section">
+                    <h4>ویدئوی آموزشی</h4>
+                    <iframe class="aparat-video" src="https://www.aparat.com/video/video/embed/videohash/sample-health-nutrition/vt/frame" allowfullscreen></iframe>
+                    <a class="aparat-link" href="https://www.aparat.com/v/sample-health-nutrition" target="_blank" download>دانلود ویدئوی آموزشی تغذیه</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- تنظیمات دارویی -->
+        <div id="medication" class="section">
+            <a href="#home" class="back-btn"><button>بازگشت به صفحه اصلی</button></a>
+            <h2>تنظیمات دارویی</h2>
+            <nav class="sub-nav">
+                <a href="#medication-add" class="active">افزودن دارو</a>
+                <a href="#medication-list">لیست داروها</a>
+            </nav>
+            <div id="medication-add" class="sub-section active">
+                <h3>افزودن/ویرایش دارو</h3>
+                <div class="medication-settings">
+                    <input type="hidden" id="medId">
+                    <input type="text" id="medName" placeholder="نام دارو">
+                    <input type="text" id="medTime" placeholder="ساعت مصرف (مثال: ۱۴:۳۰)">
+                    <input type="number" id="medDose" placeholder="دوز (میلی‌گرم)" min="1">
+                    <select id="medRepeat">
+                        <option value="hourly">هر X ساعت</option>
+                        <option value="daily">روزانه</option>
+                        <option value="weekly">هفتگی</option>
+                        <option value="temporary">موقت</option>
+                        <option value="lifetime">مادام‌العمر</option>
+                    </select>
+                    <input type="number" id="medHours" placeholder="تکرار هر چند ساعت (برای هر X ساعت)" style="display:none;">
+                    <select id="medTempDays" style="display:none;">
+                        <option value="1">۱ روز</option>
+                        <option value="2">۲ روز</option>
+                        <option value="3">۳ روز</option>
+                        <option value="7">۷ روز</option>
+                        <option value="10">۱۰ روز</option>
+                        <option value="14">۱۴ روز</option>
+                    </select>
+                    <button onclick="addOrUpdateMedication()">افزودن/ویرایش دارو</button>
+                    <button onclick="clearMedicationForm()" class="delete-btn">پاک کردن فرم</button>
+                    <p id="med-error" class="error"></p>
+                </div>
+            </div>
+            <div id="medication-list" class="sub-section">
+                <h3>لیست داروها</h3>
+                <ul id="medList"></ul>
+            </div>
+        </div>
+
+        <!-- تنظیمات -->
+        <div id="settings" class="section">
+            <a href="#home" class="back-btn"><button>بازگشت به صفحه اصلی</button></a>
+            <h2>تنظیمات</h2>
+            <div>
+                <h3>اندازه فونت</h3>
+                <select id="fontSize" onchange="changeFontSize()">
+                    <option value="normal">عادی</option>
+                    <option value="large">بزرگ</option>
+                    <option value="extra-large">خیلی بزرگ</option>
+                </select>
+            </div>
+            <div>
+                <h3>حالت شب</h3>
+                <button onclick="toggleNightMode()">فعال/غیرفعال کردن حالت شب</button>
+            </div>
+            <div>
+                <h3>صدا</h3>
+                <select id="soundLevel" onchange="changeSoundLevel()">
+                    <option value="high">بلند</option>
+                    <option value="medium">متوسط</option>
+                    <option value="mute">بی‌صدا</option>
+                </select>
+            </div>
+            <div class="brightness-control">
+                <h3>تنظیم نور صفحه</h3>
+                <input type="range" id="brightness" min="0.3" max="1" step="0.1" value="1" onchange="changeBrightness()">
+            </div>
+        </div>
+
+        <!-- درباره ما -->
+        <div id="about" class="section">
+            <a href="#home" class="back-btn"><button>بازگشت به صفحه اصلی</button></a>
+            <h2>درباره ما</h2>
+            <ul>
+                <li>تیم ما متشکل از متخصصان فناوری، روانشناسی و پرستاری سالمندی است.</li>
+                <li>ماموریت: بهبود کیفیت زندگی سالمندان از طریق فناوری و پروتکل‌های علمی.</li>
+                <li>پشتیبانی از پروتکل‌های CST و Sensory Stimulation.</li>
+            </ul>
+            <iframe class="aparat-video" src="https://www.aparat.com/video/video/embed/videohash/sample-about/vt/frame" allowfullscreen></iframe>
+            <a class="aparat-link" href="https://www.aparat.com/v/sample-about" target="_blank" download>دانلود ویدئوی معرفی تیم</a>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script>
+        // فال‌بک برای jQuery
+        if (typeof jQuery === 'undefined') {
+            document.write('<script src="assets/jquery-3.6.0.min.js"><\/script>');
+        }
+
+        $(document).ready(() => {
+            // تبدیل اعداد به فارسی
+            function toPersianDigits(str) {
+                const persianDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+                return str.replace(/[0-9]/g, w => persianDigits[parseInt(w)]);
+            }
+
+            // نمایش تب‌ها
+            function showSection(sectionId) {
+                $('.section').removeClass('active').css('opacity', 0);
+                $('.main-nav a').removeClass('active');
+                $('#' + sectionId).addClass('active').css('opacity', 1);
+                $('.main-nav a[href="#' + sectionId + '"]').addClass('active');
+                $('.content').addClass('active');
+
+                if (sectionId === 'home') {
+                    $('#main-nav').show();
+                } else {
+                    $('#main-nav').hide();
+                }
+
+                const subNav = $('#' + sectionId + ' .sub-nav');
+                if (subNav.length) {
+                    const firstSubTab = subNav.find('a').first();
+                    showSubSection(sectionId, firstSubTab.attr('href').substring(1));
+                }
+            }
+
+            // نمایش زیرتب‌ها
+            function showSubSection(sectionId, subSectionId) {
+                $('#' + sectionId + ' .sub-section').removeClass('active').css('opacity', 0);
+                $('#' + sectionId + ' .sub-nav a').removeClass('active');
+                $('#' + subSectionId).addClass('active').css('opacity', 1);
+                $('#' + sectionId + ' .sub-nav a[href="#' + subSectionId + '"]').addClass('active');
+
+                const subSubNav = $('#' + subSectionId + ' .sub-sub-nav');
+                if (subSubNav.length) {
+                    const firstSubSubTab = subSubNav.find('a').first();
+                    showSubSubSection(subSectionId, firstSubSubTab.attr('href').substring(1));
+                }
+            }
+
+            // نمایش تب‌های سطح سوم
+            function showSubSubSection(subSectionId, subSubSectionId) {
+                $('#' + subSectionId + ' .sub-sub-section').removeClass('active').css('opacity', 0);
+                $('#' + subSectionId + ' .sub-sub-nav a').removeClass('active');
+                $('#' + subSubSectionId).addClass('active').css('opacity', 1);
+                $('#' + subSectionId + ' .sub-sub-nav a[href="#' + subSubSectionId + '"]').addClass('active');
+            }
+
+            // اتصال رویدادهای کلیک برای تب‌های اصلی و دکمه بازگشت
+            $(document).off('click', '.main-nav a, .back-btn button').on('click', '.main-nav a, .back-btn button', function(e) {
+                e.preventDefault();
+                const sectionId = $(this).closest('a').attr('href')?.substring(1) || 'home';
+                showSection(sectionId);
+            });
+
+            // اتصال رویدادهای کلیک برای زیرتب‌ها
+            $(document).off('click', '.sub-nav a').on('click', '.sub-nav a', function(e) {
+                e.preventDefault();
+                const sectionId = $(this).closest('.section').attr('id');
+                const subSectionId = $(this).attr('href').substring(1);
+                showSubSection(sectionId, subSectionId);
+            });
+
+            // اتصال رویدادهای کلیک برای تب‌های سطح سوم
+            $(document).off('click', '.sub-sub-nav a').on('click', '.sub-sub-nav a', function(e) {
+                e.preventDefault();
+                const subSectionId = $(this).closest('.sub-section').attr('id');
+                const subSubSectionId = $(this).attr('href').substring(1);
+                showSubSubSection(subSectionId, subSubSectionId);
+            });
+
+            // مدیریت نمایش فیلدهای اضافی در فرم دارو
+            $('#medRepeat').change(function() {
+                const repeat = $(this).val();
+                $('#medHours').toggle(repeat === 'hourly');
+                $('#medTempDays').toggle(repeat === 'temporary');
+            });
+
+            // بازی تطبیق کارت‌ها
+            let firstCard = null, secondCard = null, score = 0, lockBoard = false;
+            function initMemoryGame() {
+                $(document).off('click', '.card').on('click', '.card', function() {
+                    if (lockBoard || $(this).hasClass('flipped') || $(this).hasClass('matched')) return;
+                    $(this).addClass('flipped');
+                    if (!firstCard) {
+                        firstCard = $(this);
+                    } else {
+                        secondCard = $(this);
+                        lockBoard = true;
+                        if (firstCard.data('id') === secondCard.data('id')) {
+                            firstCard.addClass('matched');
+                            secondCard.addClass('matched');
+                            score += 10;
+                            $('#score').text(toPersianDigits(score.toString()));
+                            resetCards();
+                        } else {
+                            setTimeout(() => {
+                                firstCard.removeClass('flipped');
+                                secondCard.removeClass('flipped');
+                                resetCards();
+                            }, 1000);
+                        }
+                    }
+                });
+            }
+
+            window.resetGame = function() {
+                const cardsData = [
+                    { id: 1, content: '🍎' }, { id: 1, content: '🍎' },
+                    { id: 2, content: '🍊' }, { id: 2, content: '🍊' },
+                    { id: 3, content: '🍇' }, { id: 3, content: '🍇' }
+                ];
+                for (let i = cardsData.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [cardsData[i], cardsData[j]] = [cardsData[j], cardsData[i]];
+                }
+                const $game = $('#memory-game').empty();
+                cardsData.forEach(card => {
+                    $game.append(`<div class="card" data-id="${card.id}">${card.content}</div>`);
+                });
+                score = 0;
+                $('#score').text(toPersianDigits(score.toString()));
+                resetCards();
+                initMemoryGame();
+            };
+
+            function resetCards() {
+                firstCard = null;
+                secondCard = null;
+                lockBoard = false;
+            }
+
+            // پازل کلمات
+            window.checkPuzzle = function() {
+                const answer = $('#puzzle-input').val().trim().toLowerCase();
+                if (answer === 'سیب') {
+                    $('#puzzle-result').text('درست است!').css('color', 'green');
+                } else {
+                    $('#puzzle-result').text('غلط! دوباره تلاش کنید.').css('color', 'red');
+                }
+                $('#puzzle-input').val('');
+            };
+
+            // تغییر رنگ آرام‌بخش
+            const colors = ['#87CEEB', '#90EE90', '#FFB6C1', '#FFD700'];
+            let colorIndex = 0;
+            window.changeColor = function() {
+                colorIndex = (colorIndex + 1) % colors.length;
+                $('#color-display').css('background-color', colors[colorIndex]);
+            };
+
+            // مدیریت داروها
+            window.addOrUpdateMedication = function() {
+                const medId = $('#medId').val();
+                const medName = $('#medName').val().trim();
+                let medTime = $('#medTime').val().trim();
+                const medDose = $('#medDose').val();
+                const medRepeat = $('#medRepeat').val();
+                const medHours = $('#medHours').val();
+                const medTempDays = $('#medTempDays').val();
+                const $error = $('#med-error');
+
+                // تبدیل ساعت به اعداد فارسی
+                medTime = toPersianDigits(medTime);
+
+                if (!medName || !medTime || !medDose || medDose <= 0 || (medRepeat === 'hourly' && (!medHours || medHours <= 0))) {
+                    $error.text('لطفاً تمام فیلدها را به‌درستی پر کنید!');
+                    return;
+                }
+                if (!/^[۰-۹0-9]{1,2}:[۰-۹0-9]{2}$/.test(medTime)) {
+                    $error.text('لطفاً ساعت را در فرمت صحیح (مثال: ۱۴:۳۰) وارد کنید!');
+                    return;
+                }
+                $error.text('');
+
+                const medication = {
+                    id: medId || Date.now().toString(),
+                    name: medName,
+                    time: medTime,
+                    dose: medDose,
+                    repeat: medRepeat,
+                    hours: medRepeat === 'hourly' ? medHours : null,
+                    tempDays: medRepeat === 'temporary' ? medTempDays : null
+                };
+
+                const displayText = `دارو: ${medication.name} - دوز: ${toPersianDigits(medication.dose)}mg - زمان: ${medication.time} - تکرار: ${getRepeatDisplay(medication)}`;
+                const li = medId ? $(`#medList li[data-id="${medId}"]`) : $('<li>').attr('data-id', medication.id);
+                li.text(displayText);
+                const editBtn = $('<button>').text('ویرایش').click(() => editMedication(medication.id));
+                const deleteBtn = $('<button>').addClass('delete-btn').text('حذف').click(() => {
+                    li.remove();
+                    saveMedications();
+                });
+                li.append(editBtn, deleteBtn);
+
+                if (!medId) {
+                    $('#medList').append(li);
+                }
+                saveMedications();
+                scheduleNotification(medication);
+                clearMedicationForm();
+            };
+
+            function getRepeatDisplay(medication) {
+                switch (medication.repeat) {
+                    case 'hourly': return `هر ${toPersianDigits(medication.hours)} ساعت`;
+                    case 'daily': return 'روزانه';
+                    case 'weekly': return 'هفتگی';
+                    case 'temporary': return `موقت (${toPersianDigits(medication.tempDays)} روز)`;
+                    case 'lifetime': return 'مادام‌العمر';
+                }
+            }
+
+            function editMedication(id) {
+                const medications = JSON.parse(localStorage.getItem('medications') || '[]');
+                const medication = medications.find(m => m.id === id);
+                if (medication) {
+                    $('#medId').val(medication.id);
+                    $('#medName').val(medication.name);
+                    $('#medTime').val(medication.time);
+                    $('#medDose').val(medication.dose);
+                    $('#medRepeat').val(medication.repeat).trigger('change');
+                    $('#medHours').val(medication.hours);
+                    $('#medTempDays').val(medication.tempDays);
+                }
+            }
+
+            window.clearMedicationForm = function() {
+                $('#medId, #medName, #medTime, #medDose, #medHours, #medTempDays').val('');
+                $('#medRepeat').val('hourly').trigger('change');
+                $('#med-error').text('');
+            };
+
+            function saveMedications() {
+                const medications = [];
+                $('#medList li').each(function() {
+                    const id = $(this).attr('data-id');
+                    const text = $(this).clone().children().remove().end().text().trim();
+                    const [name, dose, time, repeatText] = text.split(' - ').map(s => s.split(': ')[1]);
+                    const medication = { id, name, dose: dose.replace('mg', ''), time, repeat: '' };
+                    if (repeatText.includes('هر')) {
+                        medication.repeat = 'hourly';
+                        medication.hours = repeatText.match(/[۰-۹]+/)[0];
+                    } else if (repeatText.includes('روزانه')) {
+                        medication.repeat = 'daily';
+                    } else if (repeatText.includes('هفتگی')) {
+                        medication.repeat = 'weekly';
+                    } else if (repeatText.includes('موقت')) {
+                        medication.repeat = 'temporary';
+                        medication.tempDays = repeatText.match(/[۰-۹]+/)[0];
+                    } else {
+                        medication.repeat = 'lifetime';
+                    }
+                    medications.push(medication);
+                });
+                localStorage.setItem('medications', JSON.stringify(medications));
+            }
+
+            function loadMedications() {
+                const medications = JSON.parse(localStorage.getItem('medications') || '[]');
+                $('#medList').empty();
+                medications.forEach(medication => {
+                    const li = $('<li>').attr('data-id', medication.id).text(`دارو: ${medication.name} - دوز: ${toPersianDigits(medication.dose)}mg - زمان: ${medication.time} - تکرار: ${getRepeatDisplay(medication)}`);
+                    const editBtn = $('<button>').text('ویرایش').click(() => editMedication(medication.id));
+                    const deleteBtn = $('<button>').addClass('delete-btn').text('حذف').click(() => {
+                        li.remove();
+                        saveMedications();
+                    });
+                    li.append(editBtn, deleteBtn);
+                    $('#medList').append(li);
+                });
+            }
+
+            function scheduleNotification(medication) {
+                if (!('Notification' in window)) {
+                    alert('مرورگر شما از اعلان‌ها پشتیبانی نمی‌کند. لطفاً داروها را به‌صورت دستی بررسی کنید.');
+                    return;
+                }
+                Notification.requestPermission().then(permission => {
+                    if (permission === 'granted') {
+                        const [hours, minutes] = medication.time.replace(/[۰-۹]/g, w => '۰۱۲۳۴۵۶۷۸۹'.indexOf(w)).split(':');
+                        const now = new Date();
+                        const targetTime = new Date();
+                        targetTime.setHours(hours, minutes, 0, 0);
+                        let delay = targetTime.getTime() - now.getTime();
+
+                        if (delay < 0) {
+                            if (medication.repeat === 'hourly') {
+                                delay = medication.hours * 60 * 60 * 1000;
+                            } else if (medication.repeat === 'daily') {
+                                delay = 24 * 60 * 60 * 1000;
+                            } else if (medication.repeat === 'weekly') {
+                                delay = 7 * 24 * 60 * 60 * 1000;
+                            } else if (medication.repeat === 'temporary') {
+                                delay = 24 * 60 * 60 * 1000; // روزانه تا اتمام دوره
+                            } else {
+                                delay = 24 * 60 * 60 * 1000; // مادام‌العمر روزانه
+                            }
+                        }
+
+                        setTimeout(() => {
+                            new Notification(`یادآوری دارو: ${medication.name}`, {
+                                body: `دوز: ${toPersianDigits(medication.dose)}mg - زمان: ${medication.time}`,
+                                icon: 'https://via.placeholder.com/32'
+                            });
+                            if (medication.repeat !== 'temporary' || new Date() < new Date(targetTime.getTime() + medication.tempDays * 24 * 60 * 60 * 1000)) {
+                                const interval = medication.repeat === 'hourly' ? medication.hours * 60 * 60 * 1000 : 
+                                                medication.repeat === 'daily' || medication.repeat === 'temporary' || medication.repeat === 'lifetime' ? 24 * 60 * 60 * 1000 : 
+                                                7 * 24 * 60 * 60 * 1000;
+                                setInterval(() => {
+                                    new Notification(`یادآوری دارو: ${medication.name}`, {
+                                        body: `دوز: ${toPersianDigits(medication.dose)}mg - زمان: ${medication.time}`,
+                                        icon: 'https://via.placeholder.com/32'
+                                    });
+                                }, interval);
+                            }
+                        }, delay);
+                    }
+                });
+            }
+
+            // تنظیمات
+            window.changeFontSize = function() {
+                const size = $('#fontSize').val();
+                if (size === 'normal') {
+                    $('body').css('font-size', '22px');
+                } else if (size === 'large') {
+                    $('body').css('font-size', '26px');
+                } else {
+                    $('body').css('font-size', '30px');
+                }
+                localStorage.setItem('fontSize', size);
+            };
+
+            window.toggleNightMode = function() {
+                $('body').toggleClass('night-mode');
+                localStorage.setItem('nightMode', $('body').hasClass('night-mode'));
+            };
+
+            window.changeSoundLevel = function() {
+                const level = $('#soundLevel').val();
+                $('audio, iframe').each(function() {
+                    if (this.tagName === 'AUDIO') {
+                        if (level === 'mute') {
+                            this.muted = true;
+                        } else {
+                            this.muted = false;
+                            this.volume = level === 'high' ? 1 : 0.5;
+                        }
+                    }
+                });
+                localStorage.setItem('soundLevel', level);
+            };
+
+            window.changeBrightness = function() {
+                const brightness = $('#brightness').val();
+                $('body').css('filter', `brightness(${brightness})`);
+                localStorage.setItem('brightness', brightness);
+            };
+
+            // اولیه‌سازی
+            function init() {
+                const fontSize = localStorage.getItem('fontSize') || 'normal';
+                $('#fontSize').val(fontSize).trigger('change');
+                if (localStorage.getItem('nightMode') === 'true') {
+                    $('body').addClass('night-mode');
+                }
+                const soundLevel = localStorage.getItem('soundLevel') || 'high';
+                $('#soundLevel').val(soundLevel).trigger('change');
+                const brightness = localStorage.getItem('brightness') || '1';
+                $('#brightness').val(brightness).trigger('change');
+
+                loadMedications();
+                initMemoryGame();
+                resetGame();
+                showSection('home');
+            }
+
+            init();
+        });
+    </script>
+
+</body></html>
